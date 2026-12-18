@@ -1,0 +1,116 @@
+<!doctype html><html lang="en" translate="no" class="notranslate"><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Aurora Christmas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#171121,#060510 52%,#060827 110%);color:#fff3d4;font:13px system-ui}
+#sky,header,nav,footer,#wish,#album,#controls,#handView,#cam,#status{position:fixed}
+#sky{inset:0;touch-action:none}
+button,label{cursor:pointer;color:inherit;font:inherit}
+button,#photoTools label{padding:9px 13px;border:1px solid transparent;border-radius:7px;background:none}
+button:hover,#photoTools label:hover{background:#ffdf9926;border-color:#ffe9bb55}
+header{left:3%;right:3%;top:2.6%;display:flex;align-items:center;gap:8px}
+header strong{margin-right:auto;letter-spacing:1.8px;font:15px Georgia;letter-spacing:1.8px}
+header i{position:absolute;left:50%;transform:translateX(-50%);font:italic 16px Georgia;white-space:nowrap}
+header button,#cam,#photoTools label,.pager button{background:#0b141ddb;border-color:#ffe5bd40}
+#controls{top:11%;left:3%;background:#070c1999;padding:12px;border-radius:10px;font-size:11px;display:grid;gap:8px}
+#controls strong{text-transform:uppercase;letter-spacing:1.6px}
+#controls label{color:#e5ded2;display:grid;gap:5px}
+input[type=range]{accent-color:#f7d88e;margin:0;width:130px;cursor:pointer;height:13px}
+nav,.pager{display:flex;gap:3px;align-items:center;background:#081318de;border:1px solid #ffe8bc3d;border-radius:11px;padding:4px;backdrop-filter:blur(14px)}
+nav{bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap}
+
+footer{bottom:0;left:0;right:0;height:8%;display:flex;justify-content:space-evenly;align-items:center;background:#060913b8;border-top:1px solid #ffe6a618;font-size:12px}
+footer b{font:18px Georgia}
+footer span{display:grid;gap:2px}
+footer small{color:#ccc6bc;font-size:11px}
+#cam{left:3%;bottom:10%;z-index:3;font-size:12px}
+.running:before,#gesture:before{content:"";display:inline-block;width:7px;height:7px;background:#67ffbd;border-radius:50%;margin-right:7px}
+#preview{display:none}
+#handView{left:3%;bottom:17%;width:clamp(145px,18vw,290px);border-color:#fce3a345;padding:0;overflow:hidden;background:#08121e;text-align:left;z-index:2}
+#handView canvas{display:block;width:100%;max-height:28dvh;object-fit:contain;transform:scaleX(-1)}
+#handView.expanded{width:min(72vw,520px)}
+#handView.expanded canvas{max-height:52dvh}
+#gesture,#action{display:block;margin:6px 10px}
+#action{font-size:11px;color:#c5d6e7}
+#status{left:3%;bottom:17%;max-width:180px}
+#wish,#album{display:none;pointer-events:none;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding-bottom:7vh;background:#05091466}
+#wish{background:radial-gradient(#07352bdb,#0c493c55 70%,transparent)}
+h1{font:normal clamp(32px,5.6vw,104px)/1.07 Georgia;text-shadow:0 3px 22px #05261a;margin:0 0 20px}
+#note{max-width:min(86vw,620px);max-height:18vh;overflow:auto;overflow-wrap:anywhere;pointer-events:auto;font:18px Georgia}
+#edit{pointer-events:auto;margin-top:18px;background:#031c1cc9}
+#album img{max-width:76vw;max-height:44dvh;border:6px solid ivory;box-shadow:0 0 35px #fff6;animation:reveal .45s ease-out}
+@keyframes reveal{from{transform:perspective(900px) rotateY(80deg) scale(.24)}}
+#photoTools,.pager{position:absolute;pointer-events:auto}
+#photoTools{bottom:72%}
+.pager{top:71%;gap:8px}
+
+:root{--guide:76px;--dock:calc(var(--guide) + 10px);--edge:clamp(14px,3vw,54px)}
+body{font:clamp(13px,1vw,16px)/1.35 "Segoe UI",system-ui,sans-serif}
+header{left:var(--edge);right:var(--edge);top:18px;gap:6px}
+header strong{font:small-caps 17px Georgia;letter-spacing:1px}
+header i{left:0;transform:none;top:44px;font:italic clamp(24px,2.6vw,46px) Georgia}
+#cam{position:static;font-size:inherit}
+#controls{left:var(--edge);top:clamp(106px,16vh,160px);gap:10px;font-size:13px;padding:12px 15px;background:#060e20b8;border:1px solid #fff2;border-radius:12px}
+#controls strong{font-size:11px;color:#ffdf9a}
+#controls label{display:block;color:#fffbf0}
+#sizeText{float:right;font-variant-numeric:tabular-nums;color:#ffdf9a}
+#size{display:block;width:155px;height:20px;margin-top:5px}
+nav{bottom:var(--dock);gap:5px;background:#071126ed}
+nav button{font-weight:500;min-height:36px}
+#handView,#status{bottom:calc(var(--dock) + 56px);left:var(--edge)}
+#handView{width:clamp(164px,20vw,320px)}
+#handView canvas{max-height:23dvh}
+#action{font-size:13px}
+footer{height:var(--guide);padding:0 var(--edge);display:grid;grid-template-columns:1.15fr repeat(6,1fr);gap:4px;background:#040b19fa;border-color:#e8c58444;text-align:center;font-size:clamp(13px,1.05vw,17px)}
+footer b{font:normal clamp(17px,1.48vw,25px) Georgia;color:#ffdf9a}
+footer span{padding:7px 2px;gap:4px;border-left:1px solid #ffffff20;font-weight:600;line-height:1.25}
+footer small{color:#c3d0e5;font-size:clamp(12px,.94vw,15px);font-weight:400}
+footer .active{color:#ffdc91;background:#ffdc9119;border-radius:9px;box-shadow:inset 0 0 0 1px #ffdc914d}
+#album,#wish{bottom:calc(var(--guide) + 54px);padding:0}
+#album img{max-height:54%}
+#photoTools{bottom:79%}.pager{top:79%}
+@media(max-width:980px){
+ :root{--guide:82px;--edge:12px}
+ footer{grid-template-columns:repeat(6,1fr);padding:0 6px 4px;gap:0}
+ footer b{grid-column:1/-1;font-size:16px}
+ footer span{padding:3px 1px;gap:2px;font-size:12px}
+ footer small{font-size:11px}
+ header button,nav button{padding:7px 9px}
+ header strong{font-size:14px}
+ #size{width:120px}#controls{padding:9px}
+}
+@media(max-width:680px){
+ :root{--guide:126px}
+ footer{grid-template-columns:repeat(3,1fr)}
+ header{top:10px;gap:3px}header strong{font:13px Georgia;letter-spacing:0}
+ header i{display:none}header button,#cam{padding:7px 5px;font-size:11px}
+ #controls{top:60px;display:block;font-size:12px}#controls strong{display:none}
+ nav{gap:0;max-width:98vw}nav button{font-size:12px;padding:7px}
+ #handView{width:136px}#handView canvas{max-height:16dvh}
+ #gesture,#action{font-size:11px;margin:4px}
+}
+@media(max-height:560px){
+ :root{--guide:64px;--dock:calc(var(--guide) + 3px)}
+ header{top:5px}header i{display:none}
+ #controls{top:47px;padding:6px}#controls strong{display:none}
+ nav button{min-height:26px;padding:4px 8px}nav{padding:2px}
+ footer{display:flex;justify-content:flex-start;overflow-x:auto;gap:4px}
+ footer span,footer b{flex:1 0 110px}
+ #handView{bottom:var(--dock);width:125px}#gesture,#action{margin:2px 6px;font-size:11px}
+}
+@media(max-width:380px){header:has(#visibility:not([hidden])) strong{display:none}header{justify-content:flex-end}nav button{padding:5px}}
+@media(max-height:560px) and (min-width:760px){footer{padding:0 6px}footer span,footer b{flex-basis:95px;font-size:12px}footer small{font-size:11px}}
+</style>
+<canvas id="sky"></canvas><section id="controls"><strong>✦ <span id="sceneMode">Tree</span> mode</strong><label for="size">Size <output id="sizeText" for="size">100%</output><input type="range" min="42" max="417" value="100" autocomplete="off" id="size"></label></section>
+<div id="wish"><h1>Merry Christmas<br><i>and a bright New Year.</i></h1><div id="note">Here’s to the little moments that bring us together.</div><button id="edit">Edit greeting</button></div>
+<div id="album"><div id="photoTools" hidden><label><span id="capacity">＋ Add photos · 0/10</span><input id="files" hidden type="file" multiple accept="image/*"></label></div><img id="large"><div class="pager"><button id="prev" aria-label="Previous photo">←</button><output id="counter"></output><button id="next" aria-label="Next photo">→</button><button id="removePhoto" hidden>Remove</button></div></div>
+<header><strong>✧ Aurora Christmas</strong><i>Merry Christmas</i><button id="cam">Enable gestures</button><button id="visibility" hidden aria-controls="handView status">Hide preview</button><button id="full" title="Full screen">⛶</button></header>
+<video muted playsinline id="preview"></video><button hidden id="handView" title="Resize camera preview" aria-pressed="false"><canvas id="skeleton"></canvas><span id="gesture"></span><span id="action"></span></button><div id="status"></div>
+<nav><button id="resetTree">Reset tree</button><button id="show">▧ Photos</button><button id="greet">☆ Greeting</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></nav>
+<footer id="guide" aria-label="Gesture Guide"><b>Gesture Guide</b>
+<span data-key="Expand">Front<small>Open the tree</small></span>
+<span data-key="Fist">Fist<small>Restore the tree</small></span>
+<span data-key="Snow">Back<small>Swirl the snow</small></span>
+<span data-key="Photo">Pick up<small>View a photo</small></span>
+<span data-key="Greeting">Finger heart<small>Toggle greeting</small></span>
+<span data-key="Swipe">Swipe ↔ ↕<small id="swipeHint">Rotate the cloud</small></span></footer>
+<script src="three.min.js"></script><script src="fir.js"></script><script src="scene.js?v=9"></script><script src="hands.js?v=9"></script><script src="tracker.js?v=9"></script><script src="tree.js?v=9"></script></html>
