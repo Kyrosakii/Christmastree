@@ -1,5 +1,7 @@
 # Aurora Christmas
 
+![A glowing Christmas tree and gifts beneath the northern lights, with photo controls and a hand gesture guide](docs/aurora-christmas.png)
+
 Explore a 3D Christmas tree, add up to ten photos and reveal a holiday greeting. The on-screen controls work without enabling the camera.
 
 ## Run locally
